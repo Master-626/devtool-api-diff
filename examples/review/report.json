@@ -1,0 +1,85 @@
+{
+  "summary": {
+    "breaking": 6,
+    "non_breaking": 1,
+    "total": 7
+  },
+  "changes": [
+    {
+      "severity": "breaking",
+      "code": "schema.type.changed",
+      "method": "POST",
+      "path": "/labels",
+      "location": "/requestBody/content/application~1json/schema/properties/n/type",
+      "message": "Schema type changed",
+      "before": "string",
+      "after": "integer"
+    },
+    {
+      "severity": "breaking",
+      "code": "schema.type.changed",
+      "method": "POST",
+      "path": "/labels",
+      "location": "/responses/200/content/application~1json/schema/properties/n/type",
+      "message": "Schema type changed",
+      "before": "string",
+      "after": "integer"
+    },
+    {
+      "severity": "breaking",
+      "code": "operation.removed",
+      "method": "DELETE",
+      "path": "/readings",
+      "location": "",
+      "message": "Operation removed",
+      "before": null,
+      "after": null
+    },
+    {
+      "severity": "breaking",
+      "code": "schema.minimum.narrowed",
+      "method": "GET",
+      "path": "/readings",
+      "location": "/parameters/query/floor/schema/minimum",
+      "message": "Schema minimum narrowed",
+      "before": {
+        "value": 1.0,
+        "exclusive": false
+      },
+      "after": {
+        "value": 1.0000000000000001,
+        "exclusive": false
+      }
+    },
+    {
+      "severity": "breaking",
+      "code": "parameter.added",
+      "method": "GET",
+      "path": "/readings",
+      "location": "/parameters/query/q",
+      "message": "Required parameter added",
+      "before": null,
+      "after": null
+    },
+    {
+      "severity": "breaking",
+      "code": "schema.type.widened",
+      "method": "GET",
+      "path": "/readings",
+      "location": "/responses/200/content/application~1json-seq/itemSchema/type",
+      "message": "Schema type widened",
+      "before": "integer",
+      "after": "number"
+    },
+    {
+      "severity": "non_breaking",
+      "code": "schema.minLength.narrowed",
+      "method": "GET",
+      "path": "/readings",
+      "location": "/responses/404/content/application~1json/schema/anyOf/1/minLength",
+      "message": "Schema minLength narrowed",
+      "before": 0,
+      "after": 1
+    }
+  ]
+}

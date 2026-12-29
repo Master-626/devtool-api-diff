@@ -1,0 +1,10 @@
+{
+  "openapi": "3.2.0",
+  "info": {"title": "Readings API", "version": "invalid"},
+  "paths": {
+    "/readings/{id}": {
+      "parameters": [{"in": "path", "name": "id", "schema": {"type": "string"}}],
+      "get": {"responses": {"200": {"description": "One reading"}}}
+    }
+  }
+}

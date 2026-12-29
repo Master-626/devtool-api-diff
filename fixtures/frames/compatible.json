@@ -1,0 +1,42 @@
+{
+  "openapi": "3.1.1",
+  "info": {"title": "Frame API", "version": "1.1"},
+  "paths": {
+    "/frames": {
+      "post": {
+        "parameters": [
+          {"name": "blockSize", "in": "query", "schema": {"type": "integer", "minimum": 1, "multipleOf": 0.5}}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Input"}}}
+        },
+        "responses": {
+          "200": {
+            "description": "Processed frame",
+            "headers": {
+              "X-Period": {"schema": {"type": "number", "multipleOf": 0.6}}
+            },
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Output"}}}
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Input": {
+        "type": "array",
+        "minItems": 2,
+        "prefixItems": [{"type": "string"}, {"type": "number", "multipleOf": 0.1}],
+        "items": {"type": "number", "multipleOf": 0.05}
+      },
+      "Output": {
+        "type": "array",
+        "minItems": 2,
+        "prefixItems": [{"type": "string"}, {"type": "integer"}],
+        "items": false
+      }
+    }
+  }
+}

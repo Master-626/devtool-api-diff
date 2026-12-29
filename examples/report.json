@@ -1,0 +1,141 @@
+{
+  "summary": {
+    "breaking": 8,
+    "non_breaking": 4,
+    "total": 12
+  },
+  "changes": [
+    {
+      "severity": "breaking",
+      "code": "schema.enum.narrowed",
+      "method": "POST",
+      "path": "/bins",
+      "location": "/requestBody/content/application~1json/schema/properties/tags/items/enum",
+      "message": "Schema enum narrowed",
+      "before": [
+        "bulk",
+        "dry"
+      ],
+      "after": [
+        "dry"
+      ]
+    },
+    {
+      "severity": "breaking",
+      "code": "request_body.required",
+      "method": "POST",
+      "path": "/bins",
+      "location": "/requestBody/required",
+      "message": "Request body became required",
+      "before": false,
+      "after": true
+    },
+    {
+      "severity": "breaking",
+      "code": "operation.removed",
+      "method": "DELETE",
+      "path": "/bins/{id}",
+      "location": "",
+      "message": "Operation removed",
+      "before": null,
+      "after": null
+    },
+    {
+      "severity": "breaking",
+      "code": "parameter.required",
+      "method": "GET",
+      "path": "/bins/{id}",
+      "location": "/parameters/query/depth/required",
+      "message": "Parameter became required",
+      "before": false,
+      "after": true
+    },
+    {
+      "severity": "breaking",
+      "code": "schema.type.narrowed",
+      "method": "GET",
+      "path": "/bins/{id}",
+      "location": "/parameters/query/depth/schema/type",
+      "message": "Schema type narrowed",
+      "before": "number",
+      "after": "integer"
+    },
+    {
+      "severity": "breaking",
+      "code": "property.optional",
+      "method": "GET",
+      "path": "/bins/{id}",
+      "location": "/responses/200/content/application~1json/schema/properties/label/required",
+      "message": "Property became optional",
+      "before": true,
+      "after": false
+    },
+    {
+      "severity": "breaking",
+      "code": "schema.enum.widened",
+      "method": "GET",
+      "path": "/bins/{id}",
+      "location": "/responses/200/content/application~1json/schema/properties/state/enum",
+      "message": "Schema enum widened",
+      "before": [
+        "full",
+        "open"
+      ],
+      "after": [
+        "full",
+        "open",
+        "retired"
+      ]
+    },
+    {
+      "severity": "breaking",
+      "code": "response.removed",
+      "method": "GET",
+      "path": "/bins/{id}",
+      "location": "/responses/404",
+      "message": "Response removed",
+      "before": null,
+      "after": null
+    },
+    {
+      "severity": "non_breaking",
+      "code": "parameter.added",
+      "method": "GET",
+      "path": "/bins/{id}",
+      "location": "/parameters/query/verbose",
+      "message": "Optional parameter added",
+      "before": null,
+      "after": null
+    },
+    {
+      "severity": "non_breaking",
+      "code": "property.added",
+      "method": "GET",
+      "path": "/bins/{id}",
+      "location": "/responses/200/content/application~1json/schema/properties/zone",
+      "message": "Optional property added",
+      "before": null,
+      "after": null
+    },
+    {
+      "severity": "non_breaking",
+      "code": "response.added",
+      "method": "GET",
+      "path": "/bins/{id}",
+      "location": "/responses/410",
+      "message": "Response added",
+      "before": null,
+      "after": null
+    },
+    {
+      "severity": "non_breaking",
+      "code": "operation.added",
+      "method": "GET",
+      "path": "/health",
+      "location": "",
+      "message": "Operation added",
+      "before": null,
+      "after": null
+    }
+  ]
+}

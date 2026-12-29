@@ -1,0 +1,51 @@
+{
+  "openapi": "3.2.0",
+  "info": {"title": "Readings API", "version": "1"},
+  "paths": {
+    "/readings": {
+      "$ref": "#/components/pathItems/Feed",
+      "delete": {"responses": {"204": {"description": "Readings cleared"}}}
+    },
+    "/labels": {
+      "post": {
+        "requestBody": {
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Labels"}}}
+        },
+        "responses": {
+          "200": {
+            "description": "Updated labels",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Labels"}}}
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "pathItems": {
+      "Feed": {
+        "get": {
+          "parameters": [
+            {"in": "query", "name": "floor", "schema": {"type": "number", "minimum": 1.0}}
+          ],
+          "responses": {
+            "2XX": {
+              "description": "Stream of readings",
+              "content": {"application/json-seq": {"itemSchema": {"type": "integer"}}}
+            },
+            "404": {
+              "description": "Reason or error code",
+              "content": {
+                "application/json": {
+                  "schema": {"anyOf": [{"type": "string"}, {"type": "integer"}]}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "Labels": {"type": "object", "additionalProperties": {"type": "string"}}
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "openapi": "3.2.0",
+  "info": {"title": "Readings API", "version": "2"},
+  "paths": {
+    "/readings": {
+      "$ref": "#/components/pathItems/Feed",
+      "parameters": [
+        {"in": "query", "name": "q", "required": true, "schema": {"type": "string"}}
+      ]
+    },
+    "/labels": {
+      "post": {
+        "requestBody": {
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Labels"}}}
+        },
+        "responses": {
+          "200": {
+            "description": "Updated labels",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Labels"}}}
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "pathItems": {
+      "Feed": {
+        "get": {
+          "parameters": [
+            {"in": "query", "name": "floor", "schema": {"type": "number", "minimum": 1.0000000000000001}}
+          ],
+          "responses": {
+            "2XX": {
+              "description": "Stream of readings",
+              "content": {"application/json-seq": {"itemSchema": {"type": "integer"}}}
+            },
+            "200": {
+              "description": "Stream with fractional readings",
+              "content": {"application/json-seq": {"itemSchema": {"type": "number"}}}
+            },
+            "404": {
+              "description": "Reason or error code",
+              "content": {
+                "application/json": {
+                  "schema": {"anyOf": [{"type": "integer"}, {"type": "string", "minLength": 1}]}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "Labels": {
+        "type": "object",
+        "additionalProperties": {"type": "string"},
+        "properties": {"n": {"type": "integer"}}
+      }
+    }
+  }
+}

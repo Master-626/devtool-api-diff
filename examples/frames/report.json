@@ -1,0 +1,69 @@
+{
+  "summary": {
+    "breaking": 4,
+    "non_breaking": 2,
+    "total": 6
+  },
+  "changes": [
+    {
+      "severity": "breaking",
+      "code": "schema.multipleOf.narrowed",
+      "method": "POST",
+      "path": "/frames",
+      "location": "/parameters/query/blockSize/schema/multipleOf",
+      "message": "Schema multipleOf narrowed",
+      "before": null,
+      "after": 2
+    },
+    {
+      "severity": "breaking",
+      "code": "schema.type.narrowed",
+      "method": "POST",
+      "path": "/frames",
+      "location": "/requestBody/content/application~1json/schema/prefixItems/1/type",
+      "message": "Schema type narrowed",
+      "before": "number",
+      "after": "integer"
+    },
+    {
+      "severity": "breaking",
+      "code": "schema.type.widened",
+      "method": "POST",
+      "path": "/frames",
+      "location": "/responses/200/content/application~1json/schema/prefixItems/1/type",
+      "message": "Schema type widened",
+      "before": "integer",
+      "after": "number"
+    },
+    {
+      "severity": "breaking",
+      "code": "schema.multipleOf.widened",
+      "method": "POST",
+      "path": "/frames",
+      "location": "/responses/200/headers/x-period/schema/multipleOf",
+      "message": "Schema multipleOf widened",
+      "before": 0.3,
+      "after": 0.1
+    },
+    {
+      "severity": "non_breaking",
+      "code": "schema.multipleOf.widened",
+      "method": "POST",
+      "path": "/frames",
+      "location": "/requestBody/content/application~1json/schema/items/multipleOf",
+      "message": "Schema multipleOf widened",
+      "before": 0.1,
+      "after": 0.05
+    },
+    {
+      "severity": "non_breaking",
+      "code": "schema.maxItems.narrowed",
+      "method": "POST",
+      "path": "/frames",
+      "location": "/responses/200/content/application~1json/schema/maxItems",
+      "message": "Schema maxItems narrowed",
+      "before": null,
+      "after": 3
+    }
+  ]
+}

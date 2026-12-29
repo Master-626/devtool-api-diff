@@ -1,0 +1,56 @@
+{
+  "openapi": "3.0.3",
+  "info": {"title": "Storage API", "version": "1.1.0"},
+  "paths": {
+    "/bins/{id}": {
+      "parameters": [
+        {"in": "path", "name": "id", "required": true, "schema": {"type": "string"}}
+      ],
+      "get": {
+        "parameters": [
+          {"in": "query", "name": "depth", "schema": {"type": "number"}},
+          {"in": "query", "name": "verbose", "schema": {"type": "boolean"}}
+        ],
+        "responses": {
+          "200": {
+            "description": "A storage bin",
+            "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Bin"}}}
+          },
+          "404": {"description": "Unknown bin"}
+        }
+      },
+      "delete": {"responses": {"204": {"description": "Bin deleted"}}}
+    },
+    "/bins": {
+      "post": {
+        "requestBody": {
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Input"}}}
+        },
+        "responses": {"201": {"description": "Bin created"}}
+      }
+    },
+    "/health": {"get": {"responses": {"204": {"description": "Ready"}}}}
+  },
+  "components": {
+    "schemas": {
+      "Bin": {
+        "type": "object",
+        "required": ["id", "label"],
+        "properties": {
+          "id": {"type": "string"},
+          "label": {"type": "string"},
+          "state": {"type": "string", "enum": ["open", "full"]},
+          "zone": {"type": "string"}
+        }
+      },
+      "Input": {
+        "type": "object",
+        "required": ["label"],
+        "properties": {
+          "label": {"type": "string"},
+          "tags": {"type": "array", "items": {"type": "string", "enum": ["bulk", "cold", "dry"]}}
+        }
+      }
+    }
+  }
+}
