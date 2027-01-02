@@ -1,5 +1,7 @@
 # OpenAPI compatibility check
 
+[![CI](https://github.com/Master-626/devtool-api-diff/actions/workflows/ci.yml/badge.svg)](https://github.com/Master-626/devtool-api-diff/actions/workflows/ci.yml)
+
 Compare two local OpenAPI 3 JSON contracts from the perspective of clients built against the first one. The CLI reports breaking and non-breaking changes in Markdown and JSON. It runs offline with the Python 3.10+ standard library.
 
 ## Quick start
